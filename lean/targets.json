@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "cd6d096fc819a37f6dfa59ef5f901fd9213cf50a7f6aa596162f701ca0c0f627",
       "source": {
-        "revision": "8939fa26c750c052681c99d8265c69461c31329a",
+        "revision": "370d9c3e9e811c8350f6ddf5fd164b1e3820b355",
         "path": "README.md",
-        "sha256": "5f3cdec38560cd0a244f107fe588bbadb50d4dea1b379675d2d311864dee0817",
+        "sha256": "f90df0fc4941fc0ce72da99ac2bd0a51aa8a01e24709adc884ca5ebbf06a1e9b",
         "authors": [
           "Pál Turán"
         ],
