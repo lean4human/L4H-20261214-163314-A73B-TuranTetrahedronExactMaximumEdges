@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-163314-A73B-TuranTetrahedronExactMaximumEdges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cd6d096fc819a37f6dfa59ef5f901fd9213cf50a7f6aa596162f701ca0c0f627",
+      "source": {
+        "revision": "8939fa26c750c052681c99d8265c69461c31329a",
+        "path": "README.md",
+        "sha256": "5f3cdec38560cd0a244f107fe588bbadb50d4dea1b379675d2d311864dee0817",
+        "authors": [
+          "Pál Turán"
+        ],
+        "locator": "Turán 1941, printed page 441, and Turán 1961, Problem 3, specialized to triples and four-vertex sets. Erdős Problem 500. The explicit three-case conjecture is Frohmader, Conjecture 1.2, printed page 2.",
+        "prior_credit": "Pál Turán gave the cyclic construction. Paul Erdős restated the extremal question. Andrew Frohmader records the exact formulas and gives more constructions attaining them. Skyler Niedzielski formalized the limiting lower bound. Jeong, Park, Im, Lee and Yang formalized an unconditional upper bound for the limiting density."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 0$, let $\\operatorname{ex}_3(n,K_4^3)$ be the maximum number of edges in a simple three-uniform hypergraph on $n$ vertices in which no four vertices span all four triples. Is $\\operatorname{ex}_3(n,K_4^3)=F(n)$ for every $n$, where\n\n$$F(n)=abc+\\binom{a}{2}b+\\binom{b}{2}c+\\binom{c}{2}a$$\n\nand, writing $q=\\lfloor n/3\\rfloor$, the ordered part sizes $(a,b,c)$ are $(q,q,q)$, $(q+1,q,q)$, $(q+1,q+1,q)$ when the remainder of $n$ modulo $3$ is $0$, $1$, or $2$, respectively. The expression counts all triples meeting each of three cyclic parts and all triples with two vertices in one part and one in its successor.",
+          "title": "Turán’s tetrahedron conjecture for the exact maximum number of edges",
+          "value": "The target fixes an explicit value at every vertex count and checks both the upper bound and its attainment. This distinguishes exact extremality from bounds on the limiting density."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 0$，设 $\\operatorname{ex}_3(n,K_4^3)$ 为 $n$ 个顶点的简单三均匀超图中，在任意四个顶点上至多含三条边时的最大边数。是否对每个 $n$ 都有 $\\operatorname{ex}_3(n,K_4^3)=F(n)$？\n\n$$F(n)=abc+\\binom{a}{2}b+\\binom{b}{2}c+\\binom{c}{2}a$$\n\n记 $q=\\lfloor n/3\\rfloor$。当 $n$ 除以 $3$ 的余数依次为 $0$、$1$、$2$ 时，$(a,b,c)$ 依次取 $(q,q,q)$、$(q+1,q,q)$、$(q+1,q+1,q)$。该式计数三组各取一点的三元组，以及在循环排列的一组取两点、下一组取一点的三元组。",
+          "title": "Turán 四面体猜想的精确最大边数",
+          "value": "目标对每个顶点数固定一个显式候选，同时要求全体可行超图满足上界并存在达到上界的实例。"
+        }
+      }
+    }
+  }
 }
