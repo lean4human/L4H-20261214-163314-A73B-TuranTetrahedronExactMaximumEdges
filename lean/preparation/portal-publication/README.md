@@ -18,7 +18,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Pál Turán posed the covering problem in 1941 on page 441 and restated it as Problem 3 in Research Problems, 1961. The exact tetrahedron formula stated here is documented in Andrew Frohmader’s Conjecture 1.2, arXiv version one. The maximum edge count is Erdős Problem 500.
+    Andrew Frohmader’s More Constructions for Turán’s Three-Four Conjecture, arXiv version one, section 1, Conjecture 1.2, printed page 2, documents this exact finite candidate and credits Pál Turán. The related exact-value question is Erdős Problem 500. Its covering formulation appears in Turán’s 1941 paper on printed page 441 and in Research Problems, 1961, Problem 3.
 
 ## Definitions and assumptions
 
@@ -28,11 +28,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Pál Turán
 
-Location: Turán 1941, printed page 441, and Turán 1961, Problem 3, specialized to triples and four-vertex sets. Erdős Problem 500. The explicit three-case conjecture is Frohmader, Conjecture 1.2, printed page 2.
+Location: Andrew Frohmader, More Constructions for Turán’s Three-Four Conjecture, arXiv version one, section 1, Conjecture 1.2, printed page 2. Frohmader attributes the explicit finite candidate to Turán. Turán’s 1941 covering question, its 1961 Problem 3 restatement and Erdős Problem 500 are related exact-value questions.
 
 Pál Turán gave the cyclic construction. Paul Erdős restated the extremal question. Andrew Frohmader records the exact formulas and gives more constructions attaining them. Skyler Niedzielski formalized the limiting lower bound. Jeong, Park, Im, Lee and Yang formalized an unconditional upper bound for the limiting density.
 
-Previous manuscript commit: `8939fa26c750c052681c99d8265c69461c31329a`
+Previous manuscript commit: `370d9c3e9e811c8350f6ddf5fd164b1e3820b355`
 
 ## 中文题名
 
@@ -52,7 +52,7 @@ $$F(n)=abc+\binom{a}{2}b+\binom{b}{2}c+\binom{c}{2}a$$
 
 ## 中文来源说明
 
-Pál Turán 在 1941 年原文第 441 页提出覆盖数问题，1961 年《Research Problems》第 3 题再次提出。逐个顶点数的精确候选见 Andrew Frohmader 论文 arXiv 第一版猜想 1.2。最大边数原问对应 Erdős Problems 第 500 题。
+Andrew Frohmader 的《图兰三四猜想的更多构造》arXiv 第一版第 1 节、印刷页 2 的猜想 1.2 明确给出本题的有限精确候选式，并归功于 Pál Turán。Erdős Problems 第 500 题是相关的极值求值问题。其覆盖数表述见 Turán 1941 年原刊第 441 页及 1961 年《Research Problems》第 3 题。
 
 ## Mathematical value
 
