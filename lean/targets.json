@@ -15,13 +15,13 @@
       "state": "preparing",
       "target_digest": "cd6d096fc819a37f6dfa59ef5f901fd9213cf50a7f6aa596162f701ca0c0f627",
       "source": {
-        "revision": "370d9c3e9e811c8350f6ddf5fd164b1e3820b355",
+        "revision": "fb64f2f2e2a7e6594b7cfea34a0d0510b71ec215",
         "path": "README.md",
-        "sha256": "f90df0fc4941fc0ce72da99ac2bd0a51aa8a01e24709adc884ca5ebbf06a1e9b",
+        "sha256": "8a45dd0d47a39b8838a949d21d7af979027affaf42ec475fb9c9db601e88e5f1",
         "authors": [
           "Pál Turán"
         ],
-        "locator": "Turán 1941, printed page 441, and Turán 1961, Problem 3, specialized to triples and four-vertex sets. Erdős Problem 500. The explicit three-case conjecture is Frohmader, Conjecture 1.2, printed page 2.",
+        "locator": "Andrew Frohmader, More Constructions for Turán’s Three-Four Conjecture, arXiv version one, section 1, Conjecture 1.2, printed page 2. Frohmader attributes the explicit finite candidate to Turán. Turán’s 1941 covering question, its 1961 Problem 3 restatement and Erdős Problem 500 are related exact-value questions.",
         "prior_credit": "Pál Turán gave the cyclic construction. Paul Erdős restated the extremal question. Andrew Frohmader records the exact formulas and gives more constructions attaining them. Skyler Niedzielski formalized the limiting lower bound. Jeong, Park, Im, Lee and Yang formalized an unconditional upper bound for the limiting density."
       },
       "reading": {
