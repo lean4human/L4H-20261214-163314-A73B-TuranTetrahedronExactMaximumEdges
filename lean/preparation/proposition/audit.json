@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "不足四点时四面体约束无实例，三元边的要求仍适用。",
+      "clause": "admissible-families",
+      "conclusion": "定义恰好选定求最大边数的合格边族。",
+      "definitions": "超边是顶点的三元有限集。四点集合的所有三元子集构成潜在四面体。",
+      "dependencies": "引用固定 Target.lean。复用首轮三席的等价性和 Lean 范围结论，正式检查由题仓 CI 承担。",
+      "hypotheses": "边的基数等于三。对每个基数为四的顶点集，其三元子集至少有一个缺席。",
+      "nonvacuity": "空边族对每个顶点数都满足定义。",
+      "quantifiers": "对每个非负整数顶点数考察所有合格边族。顶点数由外层命题量化，边族和四点集在定义与上界中量化。",
+      "scope_and_credit": "Frohmader 将三元组与四点禁形作为其记录的 Turán 猜想的范围。Frohmader 猜想 1.2 直接记录有限候选并归功于 Turán。Turán 早期覆盖数原问经补集与 E500 的最大边数求值相连。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "少于三个顶点时只有空边族。单独的顶点不需要出现在任何边内。",
+      "clause": "simple-edges",
+      "conclusion": "有限集表示满足稿件中的简单性和顶点域约定。",
+      "definitions": "内层有限集表示无序顶点集合，外层有限集表示无重复的边族。",
+      "dependencies": "引用固定 Target.lean。复用首轮三席的等价性和 Lean 范围结论，正式检查由题仓 CI 承担。",
+      "hypotheses": "边有三个不同的顶点。顶点域独立于边族，所以允许孤立点。",
+      "nonvacuity": "当顶点数至少为三，任取一个三元组即可组成合格的单边族。",
+      "quantifiers": "每条属于边族的边都须满足基数条件。",
+      "scope_and_credit": "这是把来源中的三角形写作简单三元超边的表示约定。Frohmader 猜想 1.2 直接记录有限候选并归功于 Turán。Turán 早期覆盖数原问经补集与 E500 的最大边数求值相连。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "余数为零时三部分等大，其余情形按次序给一部分或两部分各增一点。空部分也适用同一计数。",
+      "clause": "balanced-candidate",
+      "conclusion": "沿用首轮三席判断，循环构造计数与来源列出的三个有限候选值逐一相等。",
+      "definitions": "商和余数决定近乎均分的循环三部分。计数覆盖三部分各取一点和沿循环从相邻两部分取两点和一点。",
+      "dependencies": "引用固定 Target.lean。复用首轮三席的等价性和 Lean 范围结论，正式检查由题仓 CI 承担。",
+      "hypotheses": "余数只取三种值，与猜想 1.2 的三个分支对应。",
+      "nonvacuity": "来源第 70–75 行给出的循环构造实现这些候选计数。",
+      "quantifiers": "每个非负顶点数唯一决定三个有序部分的大小。",
+      "scope_and_credit": "Frohmader 第 58–67 行记录有限候选，第 70–75 行把取等的循环构造归功于 Turán。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "适用于所有自然数，包括少于四点的平凡规模。源覆盖数问题的三对四特例从四点开始。",
+      "clause": "exact-maximum",
+      "conclusion": "上界与取等合在一起正是稿件的全称精确等式。",
+      "definitions": "最大边数由共同的上界和取等见证刻画。两处使用同一候选函数。",
+      "dependencies": "引用固定 Target.lean。复用首轮三席的等价性和 Lean 范围结论，正式检查由题仓 CI 承担。",
+      "hypotheses": "上界只施加于合格边族，取等实例也须满足同一禁形。",
+      "nonvacuity": "来源给出取等构造，仍须证明所有合格边族都满足所猜的上界才能建立目标。",
+      "quantifiers": "对每个自然数顶点数，所有合格边族满足上界，并存在一个合格边族取等。",
+      "scope_and_credit": "Frohmader 猜想 1.2 直接记录有限候选并归功于 Turán。Turán 早期覆盖数原问经补集与 E500 的最大边数求值相连。 精确候选的否证只判定这个等式，极值函数的通用求值仍须另行确定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b7e17753a850780b94964393195b41a8b647cd2430e9c1f821105dfd353a6e96",
+  "repository": "lean4human/L4H-20261214-163314-A73B-TuranTetrahedronExactMaximumEdges",
+  "reviewer_operation": "site-review-VJEtrtZqQa461FvjhAcSH0GxNNeQzxt4kqNysf-f_cU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 Frohmader 文本第 55–57 行引入 Turán 的猜想，第 58–67 行给出两维单纯复形的条件和按余数划分的三个有限上界，第 70–75 行说明 Turán 的循环构造达到该值。这些内容覆盖冻结稿的合格边族、候选计数、上界和取等。首轮三席已经通过公式等价与 Lean 范围，本轮用目标逐字节一致的事实沿用该判断。Turán 1941 年印刷第 441 页和 1961 年印刷第 417 页第 3 题提供覆盖数求值问的历史出处。补集关系说明它们与 E500 的极值求值如何对应，猜想 1.2 提供精确候选式的直接出处。",
+  "source_digest": "8a45dd0d47a39b8838a949d21d7af979027affaf42ec475fb9c9db601e88e5f1",
+  "target_id": "proposition"
+}

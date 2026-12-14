@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, let $\\operatorname{ex}_3(n,K_4^3)$ be the maximum number of edges in a simple three-uniform hypergraph on $n$ vertices in which no four vertices span all four triples.",
+      "id": "admissible-families",
+      "lean_fragment": "def isTetrahedronFreeTripleFamily {n : ℕ} (edges : Finset (Finset (Fin n))) : Prop :=\n  (∀ edge ∈ edges, edge.card = 3) ∧\n    ∀ four : Finset (Fin n), four.card = 4 → ¬ (four.powersetCard 3 ⊆ edges)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge is an unordered three-element set of distinct vertices. The edge family has no repeated edges. Isolated vertices are allowed.",
+      "id": "simple-edges",
+      "lean_fragment": "def isTetrahedronFreeTripleFamily {n : ℕ} (edges : Finset (Finset (Fin n))) : Prop :=\n  (∀ edge ∈ edges, edge.card = 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$F(n)=abc+\\binom{a}{2}b+\\binom{b}{2}c+\\binom{c}{2}a$$\n\nand, writing $q=\\lfloor n/3\\rfloor$, the ordered part sizes $(a,b,c)$ are $(q,q,q)$, $(q+1,q,q)$, $(q+1,q+1,q)$ when the remainder of $n$ modulo $3$ is $0$, $1$, or $2$, respectively. The expression counts all triples meeting each of three cyclic parts and all triples with two vertices in one part and one in its successor.",
+      "id": "balanced-candidate",
+      "lean_fragment": "def turanTetrahedronCandidate (n : ℕ) : ℕ :=\n  let quotient := n / 3\n  let remainder := n % 3\n  let a := quotient + (if 0 < remainder then 1 else 0)\n  let b := quotient + (if remainder = 2 then 1 else 0)\n  let c := quotient\n  a * b * c + a.choose 2 * b + b.choose 2 * c + c.choose 2 * a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\operatorname{ex}_3(n,K_4^3)=F(n)$ for every $n$, where",
+      "id": "exact-maximum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∀ edges : Finset (Finset (Fin n)),\n      isTetrahedronFreeTripleFamily edges → edges.card ≤ turanTetrahedronCandidate n) ∧\n    (∃ edges : Finset (Finset (Fin n)),\n      isTetrahedronFreeTripleFamily edges ∧ edges.card = turanTetrahedronCandidate n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb64f2f2e2a7e6594b7cfea34a0d0510b71ec215",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives a definite proposed maximum for every vertex count. It asks for an upper bound on all admissible families and for a family that attains the bound at each size. A counterexample would settle the proposed equality while leaving the general task of determining the extremal function.",
+      "credit": "Pál Turán posed the covering problem and gave the cyclic construction. Andrew Frohmader explicitly credits Turán for the conjecture and records the proposed exact counts for all three possible remainders. The related maximum edge count question is catalogued among the problems of Paul Erdős.",
+      "motivation": "Turán’s covering problem asks how few triples can meet every set of four vertices. Keeping the complementary family of triples turns this into a question about the largest family in which no four vertices contain all their triples.",
+      "statement": "For each integer $n\\ge 0$, let $\\operatorname{ex}_3(n,K_4^3)$ be the maximum number of edges in a simple three-uniform hypergraph on $n$ vertices in which no four vertices span all four triples. Is $\\operatorname{ex}_3(n,K_4^3)=F(n)$ for every $n$, where\n\n$$F(n)=abc+\\binom{a}{2}b+\\binom{b}{2}c+\\binom{c}{2}a$$\n\nand, writing $q=\\lfloor n/3\\rfloor$, the ordered part sizes $(a,b,c)$ are $(q,q,q)$, $(q+1,q,q)$, $(q+1,q+1,q)$ when the remainder of $n$ modulo $3$ is $0$, $1$, or $2$, respectively. The expression counts all triples meeting each of three cyclic parts and all triples with two vertices in one part and one in its successor.",
+      "title": "Turán’s tetrahedron conjecture for the exact maximum number of edges"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个顶点数给出一个明确候选值，要求所有合格边族都受该值约束，并且每个规模都有达到该值的实例。找到反例即可判定这项精确猜想失效，完整的极值函数仍须另行求定。",
+      "credit": "Pál Turán 提出覆盖问题，并给出循环三分构造。Andrew Frohmader 明确将猜想归功于 Turán，并记录三种余数情形的精确候选值。相关的最大边数求值问收入 Erdős 问题集。",
+      "motivation": "Turán 的覆盖问题问，最少要选多少个三元组，才能让每个四点集合都包含一个所选三元组。保留未选的三元组，就得到对应的最大边数问题。",
+      "statement": "对每个整数 $n\\ge 0$，设 $\\operatorname{ex}_3(n,K_4^3)$ 为 $n$ 个顶点的简单三均匀超图中，在任意四个顶点上至多含三条边时的最大边数。是否对每个 $n$ 都有 $\\operatorname{ex}_3(n,K_4^3)=F(n)$？\n\n$$F(n)=abc+\\binom{a}{2}b+\\binom{b}{2}c+\\binom{c}{2}a$$\n\n记 $q=\\lfloor n/3\\rfloor$。当 $n$ 除以 $3$ 的余数依次为 $0$、$1$、$2$ 时，$(a,b,c)$ 依次取 $(q,q,q)$、$(q+1,q,q)$、$(q+1,q+1,q)$。该式计数三组各取一点的三元组，以及在循环排列的一组取两点、下一组取一点的三元组。",
+      "title": "Turán 四面体猜想的精确最大边数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-163314-A73B-TuranTetrahedronExactMaximumEdges",
+  "review_scope": {
+    "boundary_cases": "沿用首轮范围判断。少于三个顶点时只有空边族，三个顶点时最多一条边，四个顶点起禁形才限制是否允许全部三元组。历史覆盖原问的三对四特例从四个顶点开始。",
+    "correspondence": {
+      "conclusion": "每个顶点数的合格边族都受同一候选值上界约束，且存在一个取等边族。",
+      "correspondence": "沿用首轮对三个余数分支与循环三分计数的等价结论。Frohmader 的上界陈述和取等构造一起对应 Lean 中按顶点数成对量化的上界和取等。",
+      "definitions": "以单纯复形的三角形作为超边。所有最小非面为三元组使低维骨架完整，并排除四点上四个三元组全是面的情况。Lean 用 Fin n 上的有限无序边集及四点集的所有三元子集表述同一禁形。",
+      "hypotheses": "边由三个不同顶点组成，无重边，顶点可以是孤立点。Lean 量化所有自然数顶点数，以 n 固定顶点域。",
+      "reviewer": "site-review-VJEtrtZqQa461FvjhAcSH0GxNNeQzxt4kqNysf-f_cU",
+      "scope": "审核固定的有限精确候选。Turán 的历史原问求最小覆盖数，取全部三元组中的补集后等价于求最大边数。候选被否证时，通用极值求值仍须另外解决。",
+      "source_statement": "Andrew Frohmader《More Constructions for Turán’s Three-Four Conjecture》arXiv:0806.4208v1 第 1 节猜想 1.2，印刷第 2 页。固定文本第 55–67 行给出归功、前提和三种有限上界，第 70–75 行给出 Turán 的取等构造。"
+    },
+    "dependencies": "两版 Target.lean 字节一致。固定目标只导入 Mathlib 和使用文件内定义，正式 Lean 验收由题仓 CI 承担。",
+    "domains": "非负整数顶点数，顶点域为 Fin n。边与边族都用有限集表示。",
+    "nonvacuity": "每个顶点数都存在合格的空边族。来源给出取得候选值的循环三分构造，使取等部分有具体见证。",
+    "preparer": "site-publication-fb64f2f2e2a7e6594b7cfea34a0d0510b71ec215",
+    "reviewer": "site-review-VJEtrtZqQa461FvjhAcSH0GxNNeQzxt4kqNysf-f_cU",
+    "source_sha256": "8a45dd0d47a39b8838a949d21d7af979027affaf42ec475fb9c9db601e88e5f1",
+    "target_digest": "cd6d096fc819a37f6dfa59ef5f901fd9213cf50a7f6aa596162f701ca0c0f627"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pál Turán"
+    ],
+    "locator": "Andrew Frohmader, More Constructions for Turán’s Three-Four Conjecture, arXiv version one, section 1, Conjecture 1.2, printed page 2. Frohmader attributes the explicit finite candidate to Turán. Turán’s 1941 covering question, its 1961 Problem 3 restatement and Erdős Problem 500 are related exact-value questions.",
+    "path": "README.md",
+    "prior_credit": "Pál Turán gave the cyclic construction. Paul Erdős restated the extremal question. Andrew Frohmader records the exact formulas and gives more constructions attaining them. Skyler Niedzielski formalized the limiting lower bound. Jeong, Park, Im, Lee and Yang formalized an unconditional upper bound for the limiting density.",
+    "revision": "fb64f2f2e2a7e6594b7cfea34a0d0510b71ec215",
+    "sha256": "8a45dd0d47a39b8838a949d21d7af979027affaf42ec475fb9c9db601e88e5f1"
+  },
+  "source_digest": "8a45dd0d47a39b8838a949d21d7af979027affaf42ec475fb9c9db601e88e5f1",
+  "sources": {
+    "README.md": {
+      "sha256": "8a45dd0d47a39b8838a949d21d7af979027affaf42ec475fb9c9db601e88e5f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The edge count of the cyclic construction on three balanced parts. -/\ndef turanTetrahedronCandidate (n : ℕ) : ℕ :=\n  let quotient := n / 3\n  let remainder := n % 3\n  let a := quotient + (if 0 < remainder then 1 else 0)\n  let b := quotient + (if remainder = 2 then 1 else 0)\n  let c := quotient\n  a * b * c + a.choose 2 * b + b.choose 2 * c + c.choose 2 * a\n\n/-- Edges are triples and no four vertices span all four triples. -/\ndef isTetrahedronFreeTripleFamily {n : ℕ} (edges : Finset (Finset (Fin n))) : Prop :=\n  (∀ edge ∈ edges, edge.card = 3) ∧\n    ∀ four : Finset (Fin n), four.card = 4 → ¬ (four.powersetCard 3 ⊆ edges)\n\n/-- Turán's conjectured exact maximum for each vertex count. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∀ edges : Finset (Finset (Fin n)),\n      isTetrahedronFreeTripleFamily edges → edges.card ≤ turanTetrahedronCandidate n) ∧\n    (∃ edges : Finset (Finset (Fin n)),\n      isTetrahedronFreeTripleFamily edges ∧ edges.card = turanTetrahedronCandidate n)\n",
+    "state": "preparing",
+    "target_digest": "cd6d096fc819a37f6dfa59ef5f901fd9213cf50a7f6aa596162f701ca0c0f627"
+  },
+  "target_id": "proposition"
+}
